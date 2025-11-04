@@ -1,0 +1,43 @@
+@model UniversitasBackend.Models.Mahasiswa
+@{
+    ViewData["Title"] = "Edit Mahasiswa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Edit Mahasiswa</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label>NIM</label>
+        <input asp-for="Nim" class="form-control" />
+        <span asp-validation-for="Nim" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Nama</label>
+        <input asp-for="Nama" class="form-control" />
+        <span asp-validation-for="Nama" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Jurusan</label>
+        <input asp-for="Jurusan" class="form-control" />
+        <span asp-validation-for="Jurusan" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Angkatan</label>
+        <input asp-for="Angkatan" class="form-control" type="number" />
+        <span asp-validation-for="Angkatan" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" type="email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Alamat</label>
+        <input asp-for="Alamat" class="form-control" />
+        <span asp-validation-for="Alamat" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Simpan</button>
+    <a class="btn btn-secondary" href="/Mahasiswa/Index">Batal</a>
+</form>

@@ -1,0 +1,24 @@
+@model UniversitasBackend.Models.Mahasiswa
+@{
+    ViewData["Title"] = "Hapus Mahasiswa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Hapus Mahasiswa</h2>
+
+<p>Apakah Anda yakin ingin menghapus mahasiswa berikut?</p>
+
+<table class="table table-bordered">
+    <tr><th>NIM</th><td>@Model.Nim</td></tr>
+    <tr><th>Nama</th><td>@Model.Nama</td></tr>
+    <tr><th>Jurusan</th><td>@Model.Jurusan</td></tr>
+    <tr><th>Angkatan</th><td>@Model.Angkatan</td></tr>
+    <tr><th>Email</th><td>@Model.Email</td></tr>
+    <tr><th>Alamat</th><td>@Model.Alamat</td></tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Hapus</button>
+    <a class="btn btn-secondary" href="/Mahasiswa/Index">Batal</a>
+</form>

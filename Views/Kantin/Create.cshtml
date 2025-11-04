@@ -1,0 +1,655 @@
+@model UniversitasBackend.Models.Menu
+@{
+    ViewData["Title"] = "Tambah Menu Kantin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Custom Styles -->
+<style>
+    :root {
+        --sidebar-width: 260px;
+        --primary-color: #2563eb;
+        --primary-dark: #1e40af;
+        --secondary-color: #10b981;
+        --danger-color: #ef4444;
+        --warning-color: #f59e0b;
+        --info-color: #3b82f6;
+        --dark-bg: #1f2937;
+        --dark-bg-light: #374151;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f3f4f6;
+        overflow-x: hidden;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: var(--sidebar-width);
+        height: 100vh;
+        background: linear-gradient(180deg, var(--dark-bg) 0%, #111827 100%);
+        box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+        z-index: 1000;
+        overflow-y: auto;
+    }
+
+    .sidebar-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        text-align: center;
+    }
+
+    .sidebar-logo {
+        max-height: 50px;
+        margin-bottom: 0.75rem;
+    }
+
+    .sidebar-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+        letter-spacing: 0.5px;
+    }
+
+    .sidebar-subtitle {
+        font-size: 0.75rem;
+        color: #9ca3af;
+        margin-top: 0.25rem;
+    }
+
+    .sidebar-nav {
+        padding: 1rem 0;
+        list-style: none;
+    }
+
+    .sidebar-nav-item {
+        margin: 0.25rem 0.75rem;
+    }
+
+    .sidebar-nav-link {
+        display: flex;
+        align-items: center;
+        padding: 0.875rem 1rem;
+        color: #d1d5db;
+        text-decoration: none;
+        border-radius: 0.5rem;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+    .sidebar-nav-link:hover {
+        background: var(--dark-bg-light);
+        color: #fff;
+        transform: translateX(5px);
+    }
+
+    .sidebar-nav-link.active {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+
+    .sidebar-nav-link i {
+        font-size: 1.2rem;
+        margin-right: 0.75rem;
+        width: 24px;
+        text-align: center;
+    }
+
+    .main-content {
+        margin-left: var(--sidebar-width);
+        min-height: 100vh;
+    }
+
+    .main-header {
+        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+        color: white;
+        padding: 1.25rem 2rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .header-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .back-button {
+        background: rgba(255,255,255,0.2);
+        border: 2px solid rgba(255,255,255,0.3);
+        color: white;
+        padding: 0.625rem 1.25rem;
+        border-radius: 2rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+        background: rgba(255,255,255,0.3);
+        border-color: white;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .user-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 2px solid rgba(255,255,255,0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .user-avatar:hover {
+        border-color: white;
+        transform: scale(1.05);
+    }
+
+    .content-area {
+        padding: 2rem;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .alert {
+        padding: 1rem 1.5rem;
+        border-radius: 0.75rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 500;
+    }
+
+    .alert-success {
+        background: #d1fae5;
+        color: #065f46;
+        border-left: 4px solid #10b981;
+    }
+
+    .alert-error {
+        background: #fee2e2;
+        color: #991b1b;
+        border-left: 4px solid #ef4444;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .image-preview-section {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding: 1.5rem;
+        background: #f9fafb;
+        border-radius: 0.75rem;
+        margin-bottom: 2rem;
+    }
+
+    .image-preview {
+        width: 200px;
+        height: 200px;
+        border-radius: 0.75rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 4rem;
+        overflow: hidden;
+        border: 4px solid white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .image-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .image-info {
+        flex: 1;
+    }
+
+    .image-info h6 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+    }
+
+    .image-info p {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .btn-upload {
+        background: #f97316;
+        color: white;
+        padding: 0.625rem 1.25rem;
+        border-radius: 0.5rem;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-upload:hover {
+        background: #ea580c;
+        transform: translateY(-2px);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #374151;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-label .required {
+        color: var(--danger-color);
+    }
+
+    .form-input, .form-select {
+        padding: 0.75rem 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 0.5rem;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .form-input:focus, .form-select:focus {
+        outline: none;
+        border-color: #f97316;
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+    }
+
+    textarea.form-input {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .form-hint {
+        font-size: 0.85rem;
+        color: #6b7280;
+        margin-top: 0.25rem;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        padding-top: 1.5rem;
+        border-top: 2px solid #e5e7eb;
+        margin-top: 2rem;
+    }
+
+    .btn {
+        padding: 0.875rem 2rem;
+        border-radius: 0.5rem;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, #059669 100%);
+        color: white;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #6b7280;
+        border: 2px solid #e5e7eb;
+    }
+
+    .btn-secondary:hover {
+        background: #f9fafb;
+        border-color: #d1d5db;
+    }
+
+    @@media (max-width: 768px) {
+        .sidebar {
+            transform: translateX(-100%);
+        }
+
+        .main-content {
+            margin-left: 0;
+        }
+
+        .content-area {
+            padding: 1rem;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .image-preview-section {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<!-- Sidebar -->
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <img src="~/images/logo-perusahaan.svg" alt="Logo" class="sidebar-logo" onerror="this.style.display='none'">
+        <h5 class="sidebar-title">UNIVERSITAS SYSTEM</h5>
+        <p class="sidebar-subtitle">CIBS BAKERY CAFE Style</p>
+    </div>
+    <ul class="sidebar-nav">
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link" href="/Home/Dashboard">
+                <i class="bi bi-house-door"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link" href="/Mahasiswa/Index">
+                <i class="bi bi-people"></i>
+                <span>Data Mahasiswa</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link" href="/Jurusan/Index">
+                <i class="bi bi-book"></i>
+                <span>Data Jurusan</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link active" href="/Kantin/Index">
+                <i class="bi bi-cup-hot"></i>
+                <span>Kantin Online</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link" href="/Admin/Logout">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<!-- Main Content -->
+<div class="main-content">
+    <!-- Header -->
+    <header class="main-header">
+        <h4 class="header-title">
+            <i class="bi bi-plus-circle-fill"></i>
+            Tambah Menu Kantin
+        </h4>
+        <div class="header-actions">
+            <a href="/Kantin/Index" class="back-button">
+                <i class="bi bi-arrow-left"></i>
+                Kembali ke Daftar Menu
+            </a>
+            <a href="/Profile/Index" style="text-decoration: none;">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=f97316&color=fff&size=128" alt="User" class="user-avatar">
+            </a>
+        </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="content-area">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                <i class="bi bi-check-circle"></i>
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-error">
+                <i class="bi bi-exclamation-circle"></i>
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <h5 class="card-title">
+                <i class="bi bi-cup-hot-fill"></i>
+                Informasi Menu Baru
+            </h5>
+
+            <form method="post" action="/Kantin/Create" enctype="multipart/form-data">
+                <!-- Image Preview Section -->
+                <div class="image-preview-section">
+                    <div class="image-preview" id="imagePreview">
+                        <i class="bi bi-image"></i>
+                    </div>
+                    <div class="image-info">
+                        <h6>Foto Menu</h6>
+                        <p>Upload foto menu dengan format JPG, PNG atau GIF. Maksimal 5MB</p>
+                        <input type="file" id="imageUpload" accept="image/*" style="display: none;" onchange="previewImage(event)">
+                        <button type="button" class="btn-upload" onclick="document.getElementById('imageUpload').click()">
+                            <i class="bi bi-cloud-upload"></i>
+                            Upload Foto Menu
+                        </button>
+                        <input type="hidden" name="ImageUrl" id="imageUrl" />
+                    </div>
+                </div>
+
+                <!-- Form Grid -->
+                <div class="form-grid">
+                    <!-- Nama Menu -->
+                    <div class="form-group full-width">
+                        <label class="form-label">
+                            <i class="bi bi-cup-straw"></i>
+                            Nama Menu <span class="required">*</span>
+                        </label>
+                        <input type="text" name="NamaMenu" id="NamaMenu" class="form-input" 
+                               placeholder="Contoh: Nasi Goreng Special" required />
+                    </div>
+
+                    <!-- Kategori -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="bi bi-tag"></i>
+                            Kategori <span class="required">*</span>
+                        </label>
+                        <select name="Kategori" id="Kategori" class="form-select" required>
+                            <option value="">-- Pilih Kategori --</option>
+                            <option value="Makanan">Makanan</option>
+                            <option value="Minuman">Minuman</option>
+                            <option value="Snack">Snack</option>
+                        </select>
+                    </div>
+
+                    <!-- Harga -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="bi bi-cash"></i>
+                            Harga <span class="required">*</span>
+                        </label>
+                        <input type="number" name="Harga" id="Harga" class="form-input" 
+                               placeholder="15000" min="0" required />
+                        <span class="form-hint">Masukkan harga dalam Rupiah</span>
+                    </div>
+
+                    <!-- Stok -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="bi bi-box-seam"></i>
+                            Stok <span class="required">*</span>
+                        </label>
+                        <input type="number" name="Stok" id="Stok" class="form-input" 
+                               placeholder="50" min="0" required />
+                        <span class="form-hint">Jumlah stok yang tersedia</span>
+                    </div>
+
+                    <!-- Deskripsi -->
+                    <div class="form-group full-width">
+                        <label class="form-label">
+                            <i class="bi bi-file-text"></i>
+                            Deskripsi
+                        </label>
+                        <textarea name="Deskripsi" id="Deskripsi" class="form-input" 
+                                  placeholder="Deskripsi singkat tentang menu ini..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <a href="/Kantin/Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i>
+                        Batal
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle"></i>
+                        Simpan Menu
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+<!-- JavaScript -->
+<script>
+    function previewImage(event) {
+        var file = event.target.files[0];
+        if (file) {
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Ukuran file terlalu besar! Maksimal 5MB');
+                event.target.value = '';
+                return;
+            }
+
+            var allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+            if (allowedTypes.indexOf(file.type) === -1) {
+                alert('Format file tidak didukung! Gunakan JPG, PNG, atau GIF');
+                event.target.value = '';
+                return;
+            }
+
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var preview = document.getElementById('imagePreview');
+                preview.innerHTML = '<img src="' + e.target.result + '" alt="Preview">';
+                document.getElementById('imageUrl').value = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    document.querySelector('form').addEventListener('submit', function(e) {
+        var namaMenu = document.getElementById('NamaMenu').value.trim();
+        var kategori = document.getElementById('Kategori').value;
+        var harga = document.getElementById('Harga').value;
+        var stok = document.getElementById('Stok').value;
+
+        if (!namaMenu || !kategori || !harga || !stok) {
+            e.preventDefault();
+            alert('Mohon lengkapi semua field yang wajib diisi!');
+            return false;
+        }
+
+        if (parseInt(harga) < 0 || parseInt(stok) < 0) {
+            e.preventDefault();
+            alert('Harga dan Stok tidak boleh negatif!');
+            return false;
+        }
+
+        return true;
+    });
+</script>
+
+<!-- Bootstrap Icons CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />

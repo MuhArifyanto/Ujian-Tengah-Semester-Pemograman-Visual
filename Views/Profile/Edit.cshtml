@@ -1,0 +1,636 @@
+@model UniversitasBackend.Models.UserProfile
+@{
+    ViewData["Title"] = "Edit Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Custom Styles -->
+<style>
+    :root {
+        --sidebar-width: 260px;
+        --primary-color: #2563eb;
+        --primary-dark: #1e40af;
+        --secondary-color: #10b981;
+        --danger-color: #ef4444;
+        --warning-color: #f59e0b;
+        --info-color: #3b82f6;
+        --dark-bg: #1f2937;
+        --dark-bg-light: #374151;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f3f4f6;
+        overflow-x: hidden;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: var(--sidebar-width);
+        height: 100vh;
+        background: linear-gradient(180deg, var(--dark-bg) 0%, #111827 100%);
+        box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+        z-index: 1000;
+        overflow-y: auto;
+    }
+
+    .sidebar-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        text-align: center;
+    }
+
+    .sidebar-logo {
+        max-height: 50px;
+        margin-bottom: 0.75rem;
+    }
+
+    .sidebar-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+        letter-spacing: 0.5px;
+    }
+
+    .sidebar-subtitle {
+        font-size: 0.75rem;
+        color: #9ca3af;
+        margin-top: 0.25rem;
+    }
+
+    .sidebar-nav {
+        padding: 1rem 0;
+        list-style: none;
+    }
+
+    .sidebar-nav-item {
+        margin: 0.25rem 0.75rem;
+    }
+
+    .sidebar-nav-link {
+        display: flex;
+        align-items: center;
+        padding: 0.875rem 1rem;
+        color: #d1d5db;
+        text-decoration: none;
+        border-radius: 0.5rem;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+    .sidebar-nav-link:hover {
+        background: var(--dark-bg-light);
+        color: #fff;
+        transform: translateX(5px);
+    }
+
+    .sidebar-nav-link.active {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+
+    .sidebar-nav-link i {
+        font-size: 1.2rem;
+        margin-right: 0.75rem;
+        width: 24px;
+        text-align: center;
+    }
+
+    .main-content {
+        margin-left: var(--sidebar-width);
+        min-height: 100vh;
+    }
+
+    .main-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        color: white;
+        padding: 1.25rem 2rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .header-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .back-button {
+        background: rgba(255,255,255,0.2);
+        border: 2px solid rgba(255,255,255,0.3);
+        color: white;
+        padding: 0.625rem 1.25rem;
+        border-radius: 2rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+        background: rgba(255,255,255,0.3);
+        border-color: white;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .content-area {
+        padding: 2rem;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .alert {
+        padding: 1rem 1.5rem;
+        border-radius: 0.75rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 500;
+    }
+
+    .alert-success {
+        background: #d1fae5;
+        color: #065f46;
+        border-left: 4px solid #10b981;
+    }
+
+    .alert-error {
+        background: #fee2e2;
+        color: #991b1b;
+        border-left: 4px solid #ef4444;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .avatar-section {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding: 1.5rem;
+        background: #f9fafb;
+        border-radius: 0.75rem;
+        margin-bottom: 2rem;
+    }
+
+    .avatar-preview {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .avatar-info {
+        flex: 1;
+    }
+
+    .avatar-info h6 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+    }
+
+    .avatar-info p {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .btn-upload {
+        background: var(--primary-color);
+        color: white;
+        padding: 0.625rem 1.25rem;
+        border-radius: 0.5rem;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-upload:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #374151;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-label .required {
+        color: var(--danger-color);
+    }
+
+    .form-input {
+        padding: 0.75rem 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 0.5rem;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-input:disabled {
+        background: #f3f4f6;
+        cursor: not-allowed;
+    }
+
+    textarea.form-input {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .form-hint {
+        font-size: 0.85rem;
+        color: #6b7280;
+        margin-top: 0.25rem;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        padding-top: 1.5rem;
+        border-top: 2px solid #e5e7eb;
+        margin-top: 2rem;
+    }
+
+    .btn {
+        padding: 0.875rem 2rem;
+        border-radius: 0.5rem;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, #059669 100%);
+        color: white;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #6b7280;
+        border: 2px solid #e5e7eb;
+    }
+
+    .btn-secondary:hover {
+        background: #f9fafb;
+        border-color: #d1d5db;
+    }
+
+    @@media (max-width: 768px) {
+        .sidebar {
+            transform: translateX(-100%);
+        }
+
+        .main-content {
+            margin-left: 0;
+        }
+
+        .content-area {
+            padding: 1rem;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .avatar-section {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<!-- Sidebar -->
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <img src="~/images/logo-perusahaan.svg" alt="Logo" class="sidebar-logo" onerror="this.style.display='none'">
+        <h5 class="sidebar-title">UNIVERSITAS SYSTEM</h5>
+        <p class="sidebar-subtitle">CIBS BAKERY CAFE Style</p>
+    </div>
+    <ul class="sidebar-nav">
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link" href="/Home/Dashboard">
+                <i class="bi bi-house-door"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link" href="/Mahasiswa/Index">
+                <i class="bi bi-people"></i>
+                <span>Data Mahasiswa</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link" href="/Kantin/Index">
+                <i class="bi bi-cup-hot"></i>
+                <span>Kantin Online</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link" href="/Admin/Logout">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<!-- Main Content -->
+<div class="main-content">
+    <!-- Header -->
+    <header class="main-header">
+        <h4 class="header-title">
+            <i class="bi bi-pencil-square"></i>
+            Edit Profile
+        </h4>
+        <div class="header-actions">
+            <a href="/Profile/Index" class="back-button">
+                <i class="bi bi-arrow-left"></i>
+                Kembali ke Profile
+            </a>
+        </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="content-area">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                <i class="bi bi-check-circle"></i>
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-error">
+                <i class="bi bi-exclamation-circle"></i>
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <h5 class="card-title">
+                <i class="bi bi-person-circle"></i>
+                Update Informasi Profile
+            </h5>
+
+            <form method="post" action="/Profile/Edit/@Model.Id" enctype="multipart/form-data">
+                <input type="hidden" name="Id" value="@Model.Id" />
+                <input type="hidden" name="Username" value="@Model.Username" />
+                <input type="hidden" name="Role" value="@Model.Role" />
+                <input type="hidden" name="Jabatan" value="@Model.Jabatan" />
+
+                <!-- Avatar Upload Section -->
+                <div class="avatar-section">
+                    <img src="@(string.IsNullOrEmpty(Model.PhotoUrl) ? "https://ui-avatars.com/api/?name=Admin+User&background=2563eb&color=fff&size=256" : Model.PhotoUrl)" 
+                         alt="Avatar" class="avatar-preview" id="avatarPreview">
+                    <div class="avatar-info">
+                        <h6>Foto Profile</h6>
+                        <p>Pilih foto dengan format JPG, PNG atau GIF. Maksimal 2MB</p>
+                        <input type="file" id="photoUpload" accept="image/*" style="display: none;" onchange="previewPhoto(event)">
+                        <button type="button" class="btn-upload" onclick="document.getElementById('photoUpload').click()">
+                            <i class="bi bi-cloud-upload"></i>
+                            Upload Foto
+                        </button>
+                        <input type="hidden" name="PhotoUrl" id="photoUrl" value="@Model.PhotoUrl" />
+                    </div>
+                </div>
+
+                <!-- Form Grid -->
+                <div class="form-grid">
+                    <!-- Nama Lengkap -->
+                    <div class="form-group full-width">
+                        <label class="form-label">
+                            <i class="bi bi-person"></i>
+                            Nama Lengkap <span class="required">*</span>
+                        </label>
+                        <input type="text" name="NamaLengkap" id="NamaLengkap" class="form-input" 
+                               value="@Model.NamaLengkap" placeholder="Masukkan nama lengkap" required />
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="bi bi-envelope"></i>
+                            Email <span class="required">*</span>
+                        </label>
+                        <input type="email" name="Email" id="Email" class="form-input" 
+                               value="@Model.Email" placeholder="email@example.com" required />
+                    </div>
+
+                    <!-- No Telepon -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="bi bi-telephone"></i>
+                            No. Telepon <span class="required">*</span>
+                        </label>
+                        <input type="text" name="NoTelepon" id="NoTelepon" class="form-input" 
+                               value="@Model.NoTelepon" placeholder="081234567890" required />
+                    </div>
+
+                    <!-- Alamat -->
+                    <div class="form-group full-width">
+                        <label class="form-label">
+                            <i class="bi bi-geo-alt"></i>
+                            Alamat Lengkap <span class="required">*</span>
+                        </label>
+                        <textarea name="Alamat" id="Alamat" class="form-input" 
+                                  placeholder="Masukkan alamat lengkap" required>@Model.Alamat</textarea>
+                    </div>
+
+                    <!-- Username (Disabled) -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="bi bi-person-badge"></i>
+                            Username
+                        </label>
+                        <input type="text" class="form-input" value="@Model.Username" disabled />
+                        <span class="form-hint">Username tidak dapat diubah</span>
+                    </div>
+
+                    <!-- Role (Disabled) -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="bi bi-shield-check"></i>
+                            Role
+                        </label>
+                        <input type="text" class="form-input" value="@Model.Role" disabled />
+                        <span class="form-hint">Role tidak dapat diubah</span>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <a href="/Profile/Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i>
+                        Batal
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle"></i>
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+<script>
+    function previewPhoto(event) {
+        var file = event.target.files[0];
+        if (file) {
+            if (file.size > 2 * 1024 * 1024) {
+                alert('Ukuran file terlalu besar! Maksimal 2MB');
+                event.target.value = '';
+                return;
+            }
+
+            var allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+            if (allowedTypes.indexOf(file.type) === -1) {
+                alert('Format file tidak didukung! Gunakan JPG, PNG, atau GIF');
+                event.target.value = '';
+                return;
+            }
+
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('avatarPreview').src = e.target.result;
+                document.getElementById('photoUrl').value = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    document.querySelector('form').addEventListener('submit', function(e) {
+        var namaLengkap = document.getElementById('NamaLengkap').value.trim();
+        var email = document.getElementById('Email').value.trim();
+        var noTelepon = document.getElementById('NoTelepon').value.trim();
+        var alamat = document.getElementById('Alamat').value.trim();
+
+        if (!namaLengkap || !email || !noTelepon || !alamat) {
+            e.preventDefault();
+            alert('Mohon lengkapi semua field yang wajib diisi!');
+            return false;
+        }
+
+        var emailRegex = /^[^\s]+[^\s]+\.[^\s]+$/;
+        if (!emailRegex.test(email)) {
+            e.preventDefault();
+            alert('Format email tidak valid!');
+            return false;
+        }
+
+        var phoneRegex = /^[0-9]{10,15}$/;
+        if (!phoneRegex.test(noTelepon)) {
+            e.preventDefault();
+            alert('Nomor telepon harus berisi 10-15 digit angka!');
+            return false;
+        }
+
+        return true;
+    });
+</script>
+
+<!-- Bootstrap Icons CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />

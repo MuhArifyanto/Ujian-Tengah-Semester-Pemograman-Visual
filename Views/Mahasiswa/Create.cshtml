@@ -1,0 +1,109 @@
+@model UniversitasBackend.Models.Mahasiswa
+@{
+    ViewData["Title"] = "Tambah Mahasiswa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-person-plus-fill me-2"></i>Tambah Mahasiswa Baru
+                </h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post" id="formMahasiswa">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Nim" class="form-label">
+                                <i class="bi bi-hash text-primary"></i> NIM
+                            </label>
+                            <input asp-for="Nim" class="form-control" placeholder="Masukkan NIM" />
+                            <span asp-validation-for="Nim" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Nama" class="form-label">
+                                <i class="bi bi-person text-primary"></i> Nama Lengkap
+                            </label>
+                            <input asp-for="Nama" class="form-control" placeholder="Masukkan nama lengkap" />
+                            <span asp-validation-for="Nama" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Jurusan" class="form-label">
+                                <i class="bi bi-building text-primary"></i> Jurusan
+                            </label>
+                            <input asp-for="Jurusan" class="form-control" placeholder="Contoh: Teknik Informatika" />
+                            <span asp-validation-for="Jurusan" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Angkatan" class="form-label">
+                                <i class="bi bi-calendar-event text-primary"></i> Angkatan
+                            </label>
+                            <input asp-for="Angkatan" class="form-control" type="number" 
+                                   placeholder="Contoh: 2024" min="2000" max="2099" />
+                            <span asp-validation-for="Angkatan" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">
+                            <i class="bi bi-envelope text-primary"></i> Email
+                        </label>
+                        <input asp-for="Email" class="form-control" type="email" 
+                               placeholder="contoh@email.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Alamat" class="form-label">
+                            <i class="bi bi-geo-alt text-primary"></i> Alamat
+                        </label>
+                        <textarea asp-for="Alamat" class="form-control" rows="3" 
+                                  placeholder="Masukkan alamat lengkap"></textarea>
+                        <span asp-validation-for="Alamat" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-x-circle me-1"></i>Batal
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle me-1"></i>Simpan Data
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        // Auto focus ke field pertama
+        $(document).ready(function() {
+            $('#Nim').focus();
+            
+            // Konfirmasi sebelum submit
+            $('#formMahasiswa').on('submit', function(e) {
+                if (!confirm('Apakah Anda yakin ingin menyimpan data mahasiswa ini?')) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Format NIM otomatis (opsional)
+            $('#Nim').on('input', function() {
+                this.value = this.value.toUpperCase();
+            });
+        });
+    </script>
+}

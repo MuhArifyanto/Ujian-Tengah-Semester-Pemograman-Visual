@@ -1,0 +1,666 @@
+@model UniversitasBackend.Models.UserProfile
+@{
+    ViewData["Title"] = "Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Custom Styles -->
+<style>
+    :root {
+        --sidebar-width: 260px;
+        --primary-color: #2563eb;
+        --primary-dark: #1e40af;
+        --secondary-color: #10b981;
+        --danger-color: #ef4444;
+        --warning-color: #f59e0b;
+        --info-color: #3b82f6;
+        --dark-bg: #1f2937;
+        --dark-bg-light: #374151;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f3f4f6;
+        overflow-x: hidden;
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: var(--sidebar-width);
+        height: 100vh;
+        background: linear-gradient(180deg, var(--dark-bg) 0%, #111827 100%);
+        box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+        z-index: 1000;
+        overflow-y: auto;
+    }
+
+    .sidebar-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        text-align: center;
+    }
+
+    .sidebar-logo {
+        max-height: 50px;
+        margin-bottom: 0.75rem;
+    }
+
+    .sidebar-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+        letter-spacing: 0.5px;
+    }
+
+    .sidebar-subtitle {
+        font-size: 0.75rem;
+        color: #9ca3af;
+        margin-top: 0.25rem;
+    }
+
+    .sidebar-nav {
+        padding: 1rem 0;
+        list-style: none;
+    }
+
+    .sidebar-nav-item {
+        margin: 0.25rem 0.75rem;
+    }
+
+    .sidebar-nav-link {
+        display: flex;
+        align-items: center;
+        padding: 0.875rem 1rem;
+        color: #d1d5db;
+        text-decoration: none;
+        border-radius: 0.5rem;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+    .sidebar-nav-link:hover {
+        background: var(--dark-bg-light);
+        color: #fff;
+        transform: translateX(5px);
+    }
+
+    .sidebar-nav-link.active {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+
+    .sidebar-nav-link i {
+        font-size: 1.2rem;
+        margin-right: 0.75rem;
+        width: 24px;
+        text-align: center;
+    }
+
+    /* Main Content */
+    .main-content {
+        margin-left: var(--sidebar-width);
+        min-height: 100vh;
+    }
+
+    /* Header */
+    .main-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        color: white;
+        padding: 1.25rem 2rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .header-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .back-button {
+        background: rgba(255,255,255,0.2);
+        border: 2px solid rgba(255,255,255,0.3);
+        color: white;
+        padding: 0.625rem 1.25rem;
+        border-radius: 2rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+        background: rgba(255,255,255,0.3);
+        border-color: white;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    /* Content Area */
+    .content-area {
+        padding: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    /* Profile Header */
+    .profile-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 1rem;
+        padding: 3rem 2rem;
+        color: white;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .profile-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 300px;
+        height: 300px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        transform: translate(50%, -50%);
+    }
+
+    .profile-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .profile-avatar-large {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 5px solid rgba(255,255,255,0.3);
+        object-fit: cover;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .profile-info {
+        flex: 1;
+    }
+
+    .profile-name {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .profile-role {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin-bottom: 1rem;
+    }
+
+    .profile-stats {
+        display: flex;
+        gap: 2rem;
+        margin-top: 1.5rem;
+    }
+
+    .stat-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .stat-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    /* Profile Sections */
+    .profile-sections {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .profile-card {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .info-row {
+        display: flex;
+        padding: 1rem 0;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        flex: 0 0 140px;
+        font-weight: 600;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .info-value {
+        flex: 1;
+        color: #1f2937;
+        font-weight: 500;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-action {
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        color: white;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        color: white;
+    }
+
+    .btn-secondary {
+        background: white;
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+    }
+
+    .btn-secondary:hover {
+        background: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .btn-danger {
+        background: var(--danger-color);
+        color: white;
+    }
+
+    .btn-danger:hover {
+        background: #dc2626;
+        transform: translateY(-2px);
+    }
+
+    /* Activity Log */
+    .activity-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-bottom: 0.75rem;
+        background: #f9fafb;
+        transition: all 0.3s ease;
+    }
+
+    .activity-item:hover {
+        background: #f3f4f6;
+    }
+
+    .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .activity-content {
+        flex: 1;
+    }
+
+    .activity-title {
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+    }
+
+    .activity-time {
+        font-size: 0.85rem;
+        color: #6b7280;
+    }
+
+    /* Responsive */
+    @@media (max-width: 1024px) {
+        .profile-sections {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .sidebar {
+            transform: translateX(-100%);
+        }
+
+        .main-content {
+            margin-left: 0;
+        }
+
+        .content-area {
+            padding: 1rem;
+        }
+
+        .profile-content {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .profile-stats {
+            justify-content: center;
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<!-- Sidebar -->
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <img src="~/images/logo-perusahaan.svg" alt="Logo" class="sidebar-logo" onerror="this.style.display='none'">
+        <h5 class="sidebar-title">UNIVERSITAS SYSTEM</h5>
+        <p class="sidebar-subtitle">PT KAMPUS DIGITAL INDONESIA</p>
+    </div>
+    <ul class="sidebar-nav">
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link" href="/Home/Dashboard">
+                <i class="bi bi-house-door"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link" href="/Mahasiswa/Index">
+                <i class="bi bi-people"></i>
+                <span>Data Mahasiswa</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link" href="/Kantin/Index">
+                <i class="bi bi-cup-hot"></i>
+                <span>Kantin Online</span>
+            </a>
+        </li>
+        <li class="sidebar-nav-item">
+            <a class="sidebar-nav-link" href="/Admin/Logout">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<!-- Main Content -->
+<div class="main-content">
+    <!-- Header -->
+    <header class="main-header">
+        <h4 class="header-title">
+            <i class="bi bi-person-circle"></i>
+            Profile Pengguna
+        </h4>
+        <div class="header-actions">
+            <a href="/Home/Dashboard" class="back-button">
+                <i class="bi bi-arrow-left"></i>
+                Kembali
+            </a>
+        </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="content-area">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-content">
+                <img src="@(string.IsNullOrEmpty(Model.PhotoUrl) ? "https://ui-avatars.com/api/?name=Admin+User&background=667eea&color=fff&size=256" : Model.PhotoUrl)" 
+                     alt="Profile" class="profile-avatar-large">
+                <div class="profile-info">
+                    <h1 class="profile-name">@Model.NamaLengkap</h1>
+                    <p class="profile-role">@Model.Role - @Model.Jabatan</p>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">@Model.TotalTransaksi</div>
+                            <div class="stat-label">Transaksi</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">@Model.TotalPesanan</div>
+                            <div class="stat-label">Pesanan</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">@Model.BergabungSejak</div>
+                            <div class="stat-label">Bergabung</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Sections -->
+        <div class="profile-sections">
+            <!-- Personal Information -->
+            <div class="profile-card">
+                <h5 class="card-title">
+                    <i class="bi bi-person-badge"></i>
+                    Informasi Pribadi
+                </h5>
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="bi bi-person"></i>
+                        Nama Lengkap
+                    </div>
+                    <div class="info-value">@Model.NamaLengkap</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="bi bi-envelope"></i>
+                        Email
+                    </div>
+                    <div class="info-value">@Model.Email</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="bi bi-telephone"></i>
+                        No. Telepon
+                    </div>
+                    <div class="info-value">@Model.NoTelepon</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="bi bi-geo-alt"></i>
+                        Alamat
+                    </div>
+                    <div class="info-value">@Model.Alamat</div>
+                </div>
+            </div>
+
+            <!-- Account Information -->
+            <div class="profile-card">
+                <h5 class="card-title">
+                    <i class="bi bi-shield-check"></i>
+                    Informasi Akun
+                </h5>
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="bi bi-person-badge"></i>
+                        Username
+                    </div>
+                    <div class="info-value">@Model.Username</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="bi bi-briefcase"></i>
+                        Role
+                    </div>
+                    <div class="info-value">@Model.Role</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="bi bi-star"></i>
+                        Jabatan
+                    </div>
+                    <div class="info-value">@Model.Jabatan</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">
+                        <i class="bi bi-calendar-check"></i>
+                        Terakhir Login
+                    </div>
+                    <div class="info-value">@Model.TerakhirLogin.ToString("dd MMM yyyy HH:mm")</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="profile-card">
+                <h5 class="card-title">
+                    <i class="bi bi-gear"></i>
+                    Pengaturan
+                </h5>
+                <div class="action-buttons">
+                    <a href="/Profile/Edit/@Model.Id" class="btn-action btn-primary">
+                        <i class="bi bi-pencil-square"></i>
+                        Edit Profile
+                    </a>
+                    <a href="/Profile/ChangePassword" class="btn-action btn-secondary">
+                        <i class="bi bi-key"></i>
+                        Ubah Password
+                    </a>
+                    <button class="btn-action btn-danger" onclick="confirmDelete()">
+                        <i class="bi bi-trash"></i>
+                        Hapus Akun
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="profile-card">
+                <h5 class="card-title">
+                    <i class="bi bi-clock-history"></i>
+                    Aktivitas Terbaru
+                </h5>
+                
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: #dbeafe; color: #2563eb;">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">Login ke sistem</div>
+                        <div class="activity-time">@Model.TerakhirLogin.ToString("dd MMM yyyy HH:mm")</div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: #d1fae5; color: #10b981;">
+                        <i class="bi bi-cart-check"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">Melakukan transaksi kantin</div>
+                        <div class="activity-time">2 jam yang lalu</div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: #fef3c7; color: #f59e0b;">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">Update data mahasiswa</div>
+                        <div class="activity-time">5 jam yang lalu</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- JavaScript -->
+<script>
+    function confirmDelete() {
+        if (confirm('Apakah Anda yakin ingin menghapus akun? Tindakan ini tidak dapat dibatalkan!')) {
+            window.location.href = '/Profile/Delete/@Model.Id';
+        }
+    }
+</script>
+
+<!-- Bootstrap Icons CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />

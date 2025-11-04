@@ -1,0 +1,44 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="#1e40af" stroke="#3b82f6" stroke-width="3"/>
+  
+  <!-- Geometric Book Shape -->
+  <path d="M 60 80 L 60 140 L 100 130 L 140 140 L 140 80 L 100 90 Z" 
+        fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/>
+  
+  <!-- Book Pages Detail -->
+  <line x1="100" y1="90" x2="100" y2="130" stroke="#f59e0b" stroke-width="2"/>
+  <line x1="80" y1="95" x2="80" y2="135" stroke="#f59e0b" stroke-width="1"/>
+  <line x1="120" y1="95" x2="120" y2="135" stroke="#f59e0b" stroke-width="1"/>
+  
+  <!-- Brain Icon (Creative Thinking) -->
+  <circle cx="100" cy="60" r="15" fill="#ec4899" stroke="#db2777" stroke-width="2"/>
+  <path d="M 90 55 Q 85 50 90 45 Q 95 42 100 45 Q 105 42 110 45 Q 115 50 110 55" 
+        fill="none" stroke="#db2777" stroke-width="1.5"/>
+  <circle cx="95" cy="58" r="2" fill="#fce7f3"/>
+  <circle cx="105" cy="58" r="2" fill="#fce7f3"/>
+  
+  <!-- Star Burst (Innovation) -->
+  <g transform="translate(100, 150)">
+    <path d="M 0,-12 L -3,-4 L -10,-3 L -5,2 L -6,10 L 0,6 L 6,10 L 5,2 L 10,-3 L 3,-4 Z" 
+          fill="#10b981" stroke="#059669" stroke-width="1.5"/>
+  </g>
+  
+  <!-- Orbital Rings (Global Knowledge) -->
+  <ellipse cx="100" cy="100" rx="70" ry="30" 
+           fill="none" stroke="#8b5cf6" stroke-width="2" opacity="0.6"
+           transform="rotate(30 100 100)"/>
+  <ellipse cx="100" cy="100" rx="70" ry="30" 
+           fill="none" stroke="#8b5cf6" stroke-width="2" opacity="0.6"
+           transform="rotate(-30 100 100)"/>
+  
+  <!-- Central Dots (Connection Points) -->
+  <circle cx="100" cy="100" r="4" fill="#f43f5e"/>
+  <circle cx="130" cy="100" r="3" fill="#06b6d4"/>
+  <circle cx="70" cy="100" r="3" fill="#06b6d4"/>
+  
+  <!-- Abstract Lines (Network) -->
+  <line x1="100" y1="100" x2="130" y2="100" stroke="#06b6d4" stroke-width="1.5" opacity="0.7"/>
+  <line x1="100" y1="100" x2="70" y2="100" stroke="#06b6d4" stroke-width="1.5" opacity="0.7"/>
+  <line x1="100" y1="100" x2="100" y2="70" stroke="#06b6d4" stroke-width="1.5" opacity="0.7"/>
+</svg>
